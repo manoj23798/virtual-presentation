@@ -8,10 +8,10 @@ This project is a **Full-Stack Web Application**, containerized with Docker.
 
 ```mermaid
 graph TD
-    User[User & Webcam] -->|Video Stream| Frontend
-    Frontend[Frontend (React + AI)] -->|Secure API| Backend
-    Backend[Backend (Java Spring Boot)] -->|Auth & Data| DB[(H2 Database)]
-    Backend -->|Serve Images| Storage[Slide Images]
+    User["User & Webcam"] -->|Video Stream| Frontend
+    Frontend["Frontend (React + AI)"] -->|Secure API| Backend
+    Backend["Backend (Java Spring Boot)"] -->|Auth & Data| DB[("H2 Database")]
+    Backend -->|Serve Images| Storage["Slide Images"]
 ```
 
 ---
