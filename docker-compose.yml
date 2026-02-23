@@ -1,19 +1,56 @@
 services:
+
+  # ── MySQL Database ──────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: aipresenter-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: aipresenter
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ── Spring Boot Backend ─────────────────────────────
   backend:
     build: ./backend-java
+    container_name: aipresenter-backend
+    restart: unless-stopped
     ports:
       - "8000:8080"
     volumes:
       - ./backend-java/slides:/app/slides
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      SPRING_PROFILES_ACTIVE: docker
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: aipresenter
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
 
+  # ── React Frontend ─────────────────────────────────
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: aipresenter-frontend
+    restart: unless-stopped
     ports:
-      - "3000:3000"
-    environment:
-      - CHOKIDAR_USEPOLLING=true
-      - VITE_API_URL=http://localhost:8000
+      - "3000:80"
     depends_on:
       - backend
+
+volumes:
+  mysql_data:
