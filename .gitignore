@@ -1,0 +1,26 @@
+# Java build artifacts
+backend-java/target/
+
+# AI Training dataset (too large for git)
+ai-training/dataset/
+ai-training/output/gesture_model.pkl
+ai-training/output/gesture_model.keras
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+backend-python/app.db
+backend-python/slides/
+
+# Node
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

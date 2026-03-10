@@ -22,7 +22,7 @@ export default function Uploader({ apiUrl, token, onUploadComplete }) {
 
         setUploading(true)
         try {
-            await axios.post(`${apiUrl}/api/upload`, formData, {
+            await axios.post(`${apiUrl}/api/upload-multiple`, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     'Authorization': `Bearer ${token}`

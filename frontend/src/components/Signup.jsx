@@ -18,13 +18,13 @@ export default function Signup({ apiUrl, onSwitchToLogin }) {
                 body: JSON.stringify({ username, password })
             })
 
-            const data = await res.text() // API returns text message string
+            const data = await res.json()
 
             if (res.ok) {
                 setSuccess('Account created! Switching to login...')
                 setTimeout(() => onSwitchToLogin(), 1500)
             } else {
-                setError(data || 'Registration failed')
+                setError(data.detail || 'Registration failed')
             }
         } catch (err) {
             setError('Connection error')

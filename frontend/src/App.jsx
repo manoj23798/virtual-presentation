@@ -9,7 +9,7 @@ function App() {
   const [view, setView] = useState('loading')
   const [token, setToken] = useState(localStorage.getItem('token'))
   const [username, setUsername] = useState(localStorage.getItem('username'))
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
   useEffect(() => {
     if (token) {

@@ -1,0 +1,40 @@
+{
+  "class_names": [
+    "01_palm",
+    "02_l",
+    "03_fist",
+    "04_fist_moved",
+    "05_thumb",
+    "06_index",
+    "07_ok",
+    "08_palm_moved",
+    "09_c",
+    "10_down"
+  ],
+  "label_map": {
+    "01_palm": 0,
+    "02_l": 1,
+    "03_fist": 2,
+    "04_fist_moved": 3,
+    "05_thumb": 4,
+    "06_index": 5,
+    "07_ok": 6,
+    "08_palm_moved": 7,
+    "09_c": 8,
+    "10_down": 9
+  },
+  "action_map": {
+    "01_palm": "undo",
+    "02_l": "none",
+    "03_fist": "idle",
+    "04_fist_moved": "idle",
+    "05_thumb": "prev_slide",
+    "06_index": "next_slide",
+    "07_ok": "draw",
+    "08_palm_moved": "undo",
+    "09_c": "none",
+    "10_down": "none"
+  },
+  "img_size": 64,
+  "num_classes": 10
+}

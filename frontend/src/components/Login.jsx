@@ -20,7 +20,7 @@ export default function Login({ apiUrl, onLogin, onSwitchToSignup }) {
             if (res.ok) {
                 onLogin(data.token, data.username)
             } else {
-                setError(data.message || 'Login failed')
+                setError(data.detail || 'Login failed')
             }
         } catch (err) {
             setError('Connection error')
